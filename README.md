@@ -8,6 +8,6 @@ Begehbarer, humorvoller Nachbau von Wesel als Browserspiel mit Mehrspieler (bis 
 3. Nach etwa einer Minute steht oben der Link zum Spiel.
 
 ## Mehrspieler
-Spiel öffnen → „Mit Bros spielen“ → „Link teilen“. Wer den Link öffnet, landet im selben Raum. Alle treffen sich über öffentliche MQTT-Vermittler (Eclipse, HiveMQ, EMQX); darüber laufen Spielername und Spielstand. Klappt eine direkte Verbindung (WebRTC), wird sie genutzt; Mitspieler können dabei die IP-Adresse der anderen sehen. `netztest.html` prüft die Verbindung.
+Spiel öffnen → „Mit Bros spielen“ → „Link teilen“. Wer den Link öffnet, landet im selben Raum. Alle treffen sich über öffentliche MQTT-Vermittler (ThingsBoard TBMQ, HiveMQ, EMQX); darüber laufen Spielername und Spielstand. Klappt eine direkte Verbindung (WebRTC), wird sie genutzt; Mitspieler können dabei die IP-Adresse der anderen sehen. `netztest.html` prüft die Verbindung.
 
 Kartendaten © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL.

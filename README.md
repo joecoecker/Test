@@ -11,3 +11,5 @@ Begehbarer, humorvoller Nachbau von Wesel als Browserspiel mit Mehrspieler (bis 
 Spiel öffnen → „Mit Bros spielen“ → „Link teilen“. Wer den Link öffnet, landet im selben Raum. Alle treffen sich über öffentliche MQTT-Vermittler (ThingsBoard TBMQ, HiveMQ, EMQX); darüber laufen Spielername und Spielstand. Auch Chat und Flüstern laufen unverschlüsselt darüber, also nichts Privates schreiben. Klappt eine direkte Verbindung (WebRTC), wird sie genutzt; Mitspieler können dabei die IP-Adresse der anderen sehen. `netztest.html` prüft die Verbindung.
 
 Kartendaten © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL.
+
+Figuren: Grundkörper und Frisuren von Quaternius (Universal Base Characters, CC0), umgebaut und angezogen.

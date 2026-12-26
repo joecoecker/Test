@@ -12,4 +12,4 @@ Spiel öffnen → „Mit Bros spielen“ → „Link teilen“. Wer den Link öf
 
 Kartendaten © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL.
 
-Figuren: Grundkörper und Frisuren von Quaternius (Universal Base Characters, CC0), umgebaut und angezogen.
+Figuren: Grundkörper und Frisuren von Quaternius (Universal Base Characters, CC0), umgebaut und angezogen. Bewegungen: Universal Animation Library von Quaternius (CC0).

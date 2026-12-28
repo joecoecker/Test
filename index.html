@@ -581,7 +581,7 @@ const VAR_=[{},{},{},{}],pmq=()=>GQ>=2?2:GQ>1?3:1,mitD=(t,d)=>t.replace('#versio
 let GQ=(()=>{try{return+(localStorage.getItem('wesel_gq')??2)}catch{return 2}})();
 pmv(pmq());
 const STF=[];window.STF=STF;const stufe=(t,p)=>{STF.push([p,Math.round(performance.now())]);$('go').textContent=t+' '+p+' %';return new Promise(r=>setTimeout(r))},wait=()=>new Promise(r=>setTimeout(r)),D={b:[],r:[],a:[],w:[],l:[],p:[],k:[],f:[],m:[],j:[],q:[],d:0};
-try{const q=await fetch('karte.json'),R=q.body.getReader(),C=[];let n=0;for(;;){const{done,value}=await R.read();if(done)break;C.push(value);n+=value.length;$('go').textContent='Karte lädt … '+Math.round(n/1024)+' KB'}for(const e of JSON.parse(await new Blob(C).text()))e[0]==='d'?D.d=e.slice(1):D[e[0]].push(e.slice(1))}catch(e){$('go').textContent='Karte konnte nicht laden, bitte neu öffnen';throw e}
+try{const q=await fetch('karte.json?v=33'),R=q.body.getReader(),C=[];let n=0;for(;;){const{done,value}=await R.read();if(done)break;C.push(value);n+=value.length;$('go').textContent='Karte lädt … '+Math.round(n/1024)+' KB'}for(const e of JSON.parse(await new Blob(C).text()))e[0]==='d'?D.d=e.slice(1):D[e[0]].push(e.slice(1))}catch(e){$('go').textContent='Karte konnte nicht laden, bitte neu öffnen';throw e}
 await stufe('Stadt wird gebaut …',5);
 const {sin,cos,abs,min,max,PI,floor,sqrt,atan2,random}=Math;function hypot(a,b,c,d){let s=a*a;if(b!==undefined)s+=b*b;if(c!==undefined)s+=c*c;if(d!==undefined)s+=d*d;return sqrt(s)}
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},rr=(a,b)=>a+(b-a)*rnd();

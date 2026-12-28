@@ -4624,7 +4624,7 @@ function nzHoer(p){const w=p.presence?.w;if(!w||typeof w!=='object'||!Array.isAr
  if(Array.isArray(w.e)){if(neu)q.en=max(0,...w.e.map(e=>Array.isArray(e)?zahl(e[0],0,1e9):0));else for(const e of w.e.slice(0,10))if(Array.isArray(e))nzEreignis(q,e)}
  if(Array.isArray(w.q)){const n=zahl(w.q[0],0,1e9);if(n!==q.qn){if(!neu){q.sagt=SPR[zahl(w.q[1],0,SPR.length-1)|0];q.sb=time+5;blip(4)}q.qn=n}}
  q.g=nzG(w.g);q.j=zahl(w.j,0,9e15);const h=w.h;q.h=Array.isArray(h)?{id:zahl(h[0],0,9e15),ro:h[1]?1:0,ty:zahl(h[2],0,4)|0,tot:h[3]?1:0,pf:zahl(h[4],0,1e6),k:h[5]&&typeof h[5]==='object'&&!Array.isArray(h[5])?h[5]:{}}:null;
- if(q.h&&q.h.pf!==q.pf){if(!neu&&q.h.pf)pfiff(q);q.pf=q.h.pf}
+ if(q.h&&q.h.pf!==q.pfn){const n=q.h.pf;if(!neu&&n&&q.pfn!==undefined)pfiff(q);q.pfn=n}
  if(Array.isArray(w.b))for(const b of w.b.slice(0,4))if(Array.isArray(b))nzTresor(p.peer,b);
  if(neu){nzDirty=1;setTimeout(()=>nzP.has(p.peer)&&nzAlle().some(x=>x.id===p.peer)&&say(q.n+' ist jetzt online',3000),50)}}
 const nzG=g=>g&&typeof g==='object'&&Array.isArray(g.s)&&Array.isArray(g.pl)&&Array.isArray(g.d)&&['l','v','j','e'].includes(g.ph)?{id:zahl(g.id,1,9e15),o:g.vs===3?10:g.vs===2?9:zahl(g.o,0,ARE.length-1)|0,ph:g.ph,r:zahl(g.r,0,400),s:g.s.filter(x=>typeof x==='string').slice(0,5),pl:g.pl.filter(x=>typeof x==='string').slice(0,5),d:g.d.slice(0,40).filter(Array.isArray).map(q=>[zahl(q[0],-5e3,2e4),zahl(q[1],-4e4,4e3),zahl(q[2],0,4)|0,zahl(q[3],0,63)]),w:g.w===1?1:0,vs:g.vs===3?3:g.vs===2?2:g.vs===1?1:0,raw:g}:null;
@@ -4653,7 +4653,7 @@ function phSchuss(e,f,T){if(!PHR||!PHR.su||!G_||G_.ph!=='j')return 0;let b=T,w=n
  if(!G_.vs)for(const d of G_.d)pr(d[0]/10,d[1]/10,bodA(A,d[0]/10,d[1]/10),d[2],{ty:d[2]});for(const v of phVer())pr(v.x,v.z,v.y,v.ty,v);if(!w)return 0;
  if(w.b){w.b.hp--;kling('ding');say(w.b.hp>0?'Treffer! Noch '+w.b.hp:'Erwischt! Das war ein Bot',1800);w.b.t=min(w.b.t,time+.2)}else if(w.q){PHR.k[w.q.id]=(PHR.k[w.q.id]||0)+1;const n=3-PHR.k[w.q.id];kling('ding');say(n>0?'Treffer! Noch '+n:'Du hast '+w.q.n+' erwischt!',2200);nzSend=0}
  else{PHR.leb--;blip(-8);if(PHR.leb<=0){PHR.leb=5;PHR.blind=time+8;say('Zu viele Fehlschüsse! 8 s Pause',2600)}else say('Nur '+({0:'eine Mülltonne',1:'Getränkekisten',2:'ein Blumenkübel',3:'eine Pylone',4:'ein Karton'})[w.ty]+'. Noch '+PHR.leb+' Fehlschüsse',1800)}return max(.4,b-PRR[w.ty??0])}
-function pfiff(q){if(!PHR||!an_())return;const d=hypot(q.x-me.x,q.z-me.z),l=.5*max(.06,1-d/45),t=AC_.currentTime,r=((q.x-me.x)*cos(me.yaw)-(q.z-me.z)*sin(me.yaw))/max(1,d);ton_(TN,1500,t,.16,l,{f2:2300});ton_(TN,2300,t+.2,.22,l,{f2:1500});q.pz=time+1}
+function pfiff(q){if(!PHR||!an_())return;const d=hypot(q.x-me.x,q.z-me.z),l=.5*max(.06,1-d/45),t=AC_.currentTime,r=((q.x-me.x)*cos(me.yaw)-(q.z-me.z)*sin(me.yaw))/max(1,d);ton_(TN,1500,t,.16,l,{f2:2300});ton_(TN,2300,t+.2,.22,l,{f2:1500})}
 function phPfeif(){if(!PHR||PHR.su||PHR.tot)return;PHR.pf++;PHR.pt=time+25;nzSend=0;if(an_()){const t=AC_.currentTime;ton_(TN,1500,t,.16,.25,{f2:2300});ton_(TN,2300,t+.2,.22,.25,{f2:1500})}}
 function phStep(dt){trTakt();phFolge();if(G_&&G_.vs===3||KOR)return koStep(dt);if(G_&&G_.vs===2||JBR)return jbStep(dt);phHost();const G=G_,id=nzId();if(PHR&&(!G||G.id!==PHR.id)){if(!PHR.fin)say('Die Runde wurde beendet',3000);phRaus();return}if(G&&(G.ph==='v'||G.ph==='j')&&!PHR&&!G.weg&&G.pl.includes(id)&&(G.ich||G.j))phRein();
  if(!PHR)return;const A=bAr(G.o),y0=bodA(A,me.x,me.z);
@@ -4981,7 +4981,7 @@ function umfTakt(dt){for(let i=UML.length;i--;){const o=UML[i];if(o.th<1.5||o.py
 function umfDraw(q){for(const o of UML)if(hypot(o.px-cam.e[0],o.pz-cam.e[2])<200){const s=sin(o.th);q.push([o.m,BM([o.px,o.py+.08*s,o.pz],[o.dx*s,cos(o.th),o.dz*s],[cos(o.a),0,-sin(o.a)])])}}
 /* ---------- Gemeinsame Fahndung ---------- */
 const polZiel=(c,pp)=>{let b=pp,bd=hypot(c.x-pp.x,c.z-pp.z);if(NZ)for(const q of nzP.values())if(q.pj===nzId()){const d=hypot(c.x-q.x,c.z-q.z);if(d<bd){bd=d;b={x:q.x,z:q.z,b:1}}}return b};
-function polNetz(dt){if(!NZ)return;for(const q of nzP.values()){if(!q.pf){q.pc=null;continue}q.pc=q.pf[1].map((c,i)=>{const a=q.pc?.[i];if(!a||hypot(a.x-c[0],a.z-c[1])>25)return{x:c[0],z:c[1],a:c[2],hp:c[3],v:0};const k=min(1,dt*8);a.x+=(c[0]-a.x)*k;a.z+=(c[1]-a.z)*k;a.a=turn(a.a,c[2],k);a.hp=c[3];return a});
+function polNetz(dt){if(!NZ)return;for(const q of nzP.values()){if(!Array.isArray(q.pf)){q.pc=null;continue}q.pc=q.pf[1].map((c,i)=>{const a=q.pc?.[i];if(!a||hypot(a.x-c[0],a.z-c[1])>25)return{x:c[0],z:c[1],a:c[2],hp:c[3],v:0};const k=min(1,dt*8);a.x+=(c[0]-a.x)*k;a.z+=(c[1]-a.z)*k;a.a=turn(a.a,c[2],k);a.hp=c[3];return a});
   if(!FA&&!PHR&&me.mode!=='drone'&&time-q.pz<4&&!q.pn&&imTr(q)&&(me.mit===q.id||hypot(q.x-me.x,q.z-me.z)<60)){q.pn=1;FA={n:q.pf[0],b:0,w:0,g:0,C:[],fern:q.id};sterne();say('Dein Trupp wird gesucht: '+q.n+' hat was angestellt!',3200)}}
  if(FA?.fern){const q=nzP.get(FA.fern);if(!q||!q.pf){FA=null;sterne();say('Die Fahndung ist vorbei',2600)}else{FA.C=q.pc;if(FA.n!==q.pf[0]){FA.n=q.pf[0];sterne()}}}}
 function polDraw(o,C){for(const c of C){if(hypot(c.x-cam.e[0],c.z-cam.e[2])>420)continue;const cy=TL(c.x,c.z);o.push([SW,MO(c.x,.05+cy,c.z,c.a)]);if(c.hp>0){const s=floor(time*7+(c.aus||0))%2?1:-1;o.push([BLAU,MO(c.x+cos(c.a)*.3*s-sin(c.a)*-.1,1.57+cy,c.z-sin(c.a)*.3*s,c.a),1])}}}
